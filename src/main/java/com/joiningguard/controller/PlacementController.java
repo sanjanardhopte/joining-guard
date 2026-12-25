@@ -25,4 +25,14 @@ public class PlacementController {
     public List<Placement> findAll() {
         return service.findAll();
     }
+
+    @PatchMapping("/{id}/status")
+    public Placement updateStatus(@PathVariable Long id, @RequestParam Placement.Status value) {
+        return service.updateStatus(id, value);
+    }
+
+    @PatchMapping("/{id}/withdraw-consent")
+    public Placement withdrawConsent(@PathVariable Long id) {
+        return service.withdrawConsent(id);
+    }
 }

@@ -73,5 +73,23 @@ public class CheckInService {
             c.setRiskReason(result.reason());
             c.setStatus(CheckIn.Status.REPLIED);
             return c;
-        }
+    }
+
+    public record Alert(Long placementId, String candidate, String level, String reason, String reply) {}
+
+    public void cancelOpen(Long placementId) {
+        repository.findByPlacementIdAndStatusIn(placementId,
+                List.of(CheckIn.Status.PENDING, CheckIn.Status.SENT))
+                .forEach(c -> c.setStatus(CheckIn.Status.CANCELLED));
+    }
+
+    @Transactional(readOnly = true)
+    public List<Alert> alerts() {
+        return repository.findByRiskLevelInAndPlacementStatus(
+                List.of("ATTENTION", "URGENT"), Placement.Status.OFFER_ACCEPTED)
+                .stream()
+                .map(c -> new Alert(c.getPlacement().getId(), c.getPlacement().getCandidateName(),
+                        c.getRiskLevel(), c.getRiskReason(), c.getReplyText()))
+                .toList();
+    }
 }

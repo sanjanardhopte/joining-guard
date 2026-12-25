@@ -32,4 +32,28 @@ public class PlacementService {
     public List<Placement> findAll() {
         return repository.findAll();
     }
+
+    @Transactional
+    public Placement updateStatus(Long id, Placement.Status status) {
+        Placement p = find(id);
+        if (p.getStatus() != Placement.Status.OFFER_ACCEPTED) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Placement is already closed");
+        }
+        p.setStatus(status);
+        if (status != Placement.Status.OFFER_ACCEPTED) checkInService.cancelOpen(id);
+        return p;
+    }
+
+    @Transactional
+    public Placement withdrawConsent(Long id) {
+        Placement p = find(id);
+        p.setConsentGiven(false);
+        checkInService.cancelOpen(id);
+        return p;
+    }
+
+    private Placement find(Long id) {
+        return repository.findById(id).orElseThrow(() ->
+                new ResponseStatusException(HttpStatus.NOT_FOUND, "Placement not found"));
+    }
 }

@@ -24,6 +24,11 @@ public class CheckInController {
         return service.findByPlacement(id);
     }
 
+    @GetMapping("/risks")
+    public List<CheckInService.Alert> risks() {
+        return service.alerts();
+    }
+
     // The date parameter is only for demo testing
     @PostMapping("/check-ins/run")
     public int run(@RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
