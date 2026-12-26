@@ -55,13 +55,13 @@ public class RiskAnalysisService {
                 "contents", List.of(Map.of("parts", List.of(Map.of("text", reply)))),
                 "generationConfig", Map.of("responseMimeType", "application/json"));
 
-        String response = client.post()
+        byte[] response = client.post()
                 .uri("https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", model)
                 .header("x-goog-api-key", apiKey)
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(body)
                 .retrieve()
-                .body(String.class);
+                .body(byte[].class);
 
         String text = JSON.readTree(response).path("candidates").path(0)
                 .path("content").path("parts").path(0).path("text").asString();
