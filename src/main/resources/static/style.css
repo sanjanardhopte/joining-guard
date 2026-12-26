@@ -1,0 +1,5 @@
+body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+form { display: flex; flex-wrap: wrap; gap: .5rem; }
+li { margin: .5rem 0; }
+button { cursor: pointer; margin-left: .25rem; }
+#alerts li { background: #fde7c7; color: #222; padding: .5rem; }

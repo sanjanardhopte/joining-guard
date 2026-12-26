@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joining Guard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Joining Guard</h1>
+
+  <h2>Add accepted offer</h2>
+  <form id="form">
+    <input name="candidateName" placeholder="Name" required>
+    <input name="candidateEmail" type="email" placeholder="Email" required>
+    <input name="jobTitle" placeholder="Job title" required>
+    <label>Offer date <input name="offerDate" type="date" required></label>
+    <label>Joining date <input name="joiningDate" type="date" required></label>
+    <label><input name="consentGiven" type="checkbox"> Consent given</label>
+    <button>Add</button>
+  </form>
+
+  <h2>Alerts</h2>
+  <ul id="alerts"></ul>
+
+  <h2>Placements</h2>
+  <label>Demo date <input id="runDate" type="date"></label>
+  <button id="run">Send due check-ins</button>
+  <ul id="placements"></ul>
+  <ul id="checkins"></ul>
+
+  <script src="app.js"></script>
+</body>
+</html>
