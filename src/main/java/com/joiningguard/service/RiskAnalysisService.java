@@ -41,7 +41,8 @@ public class RiskAnalysisService {
         if (apiKey.isBlank()) return rules;
         try {
             RiskRules.Result ai = askGemini(reply);
-            return LEVELS.indexOf(ai.level()) > LEVELS.indexOf(rules.level()) ? ai : rules;
+            log.info("Gemini result: {} - {}", ai.level(), ai.reason());
+            return LEVELS.indexOf(ai.level()) >= LEVELS.indexOf(rules.level()) ? ai : rules;
         } catch (Exception e) {
             log.warn("Gemini analysis failed: {}", e.getMessage());
             return rules;
