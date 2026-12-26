@@ -21,6 +21,7 @@ import com.joiningguard.repository.CheckInRepository;
 @RequiredArgsConstructor
 public class CheckInService {
     private final CheckInRepository repository;
+    private final RiskAnalysisService riskAnalysis;
 
     public void createPlan(Placement p) {
         if (!p.isConsentGiven()) return;
@@ -67,7 +68,7 @@ public class CheckInService {
             if (c.getStatus() != CheckIn.Status.SENT) {
                 throw new ResponseStatusException(HttpStatus.CONFLICT, "Check-in is not awaiting a reply");
             }
-            RiskRules.Result result = RiskRules.assess(text);
+            RiskRules.Result result = riskAnalysis.assess(text);
             c.setReplyText(text);
             c.setRiskLevel(result.level());
             c.setRiskReason(result.reason());
